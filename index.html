@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Catch My Heart ❤️</title>
+
+<style>
+body {
+margin: 0;
+overflow: hidden;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family: Arial;
+text-align: center;
+}
+
+#score {
+position: fixed;
+top: 10px;
+left: 10px;
+font-size: 22px;
+color: white;
+font-weight: bold;
+}
+
+#message {
+display: none;
+position: fixed;
+top: 30%;
+width: 100%;
+font-size: 28px;
+color: white;
+font-weight: bold;
+}
+
+#photo {
+margin-top: 20px;
+width: 240px;
+border-radius: 15px;
+box-shadow: 0 0 15px rgba(0,0,0,0.4);
+}
+
+.heart {
+position: absolute;
+font-size: 32px;
+cursor: pointer;
+animation: fall linear;
+}
+
+@keyframes fall {
+to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="score">Score: 0 ❤️</div>
+
+<div id="message">
+I love you, today being propose day so i have to ask.<br>
+Will you be my valentine? 💌<br>
+<img id="photo" src="myphoto.png">
+</div>
+
+<script>
+let score = 0;
+const target = 10;
+
+function createHeart() {
+const heart = document.createElement("div");
+heart.className = "heart";
+heart.innerHTML = "❤️";
+
+heart.style.left = Math.random() * window.innerWidth + "px";
+heart.style.top = "-40px";
+heart.style.animationDuration = (3 + Math.random()*2) + "s";
+
+heart.onclick = () => {
+score++;
+document.getElementById("score").innerText =
+"Score: " + score + " ❤️";
+heart.remove();
+
+if(score >= target){
+document.getElementById("message").style.display = "block";
+}
+};
+
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),5000);
+}
+
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html>
